@@ -1,0 +1,44 @@
+@font-face { font-family: 'Bodoni Moda Variable'; font-style: normal; font-weight: 400 900; font-display: swap; src: url('./assets/fonts/bodoni-moda-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Bodoni Moda Variable'; font-style: italic; font-weight: 400 900; font-display: swap; src: url('./assets/fonts/bodoni-moda-latin-wght-italic.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Hanken Grotesk Variable'; font-style: normal; font-weight: 100 900; font-display: swap; src: url('./assets/fonts/hanken-grotesk-latin-wght-normal.woff2') format('woff2-variations'); }
+@font-face { font-family: 'Pinyon Script'; font-weight: 400; font-display: swap; src: url('./assets/fonts/pinyon-script-latin-400-normal.woff2') format('woff2'); }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+  body { @apply bg-ivory font-sans text-ink antialiased; font-feature-settings: 'kern', 'liga'; }
+  main { overflow-x: clip; }
+  ::selection { background: #5E1424; color: #F4EEE4; }
+  :focus-visible { outline: 1px solid #5E1424; outline-offset: 4px; }
+  h1, h2, h3 { @apply font-serif font-normal; letter-spacing: -0.01em; }
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-10; }
+  .label { @apply text-[11px] font-semibold uppercase tracking-label; }
+  .link-line { @apply relative inline-flex items-center gap-2 pb-1 text-[13px] font-semibold uppercase tracking-[0.18em]; }
+  .link-line::after { content: ''; @apply absolute bottom-0 left-0 h-px w-full origin-right scale-x-100 bg-current transition-transform duration-500; }
+  .link-line:hover::after { @apply origin-left; animation: relink .7s ease forwards; }
+  @keyframes relink { 0% { transform: scaleX(1); transform-origin: right } 50% { transform: scaleX(0); transform-origin: right } 51% { transform-origin: left } 100% { transform: scaleX(1); transform-origin: left } }
+  .btn { @apply inline-flex items-center justify-center gap-3 px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.22em] transition-colors duration-300; }
+  .btn-dark { @apply bg-ink text-ivory hover:bg-wine; }
+  .btn-wine { @apply bg-wine text-ivory hover:bg-wine-deep; }
+  .btn-ghost { @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink hover:text-ivory; }
+  .btn-ghost-light { @apply border border-ivory/35 text-ivory hover:bg-ivory hover:text-ink; }
+  .field { @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-[15px] text-ink outline-none transition placeholder:text-ink/35 focus:border-wine; }
+  /* a running stitch, like a tacking thread */
+  .stitch { background-image: linear-gradient(90deg, currentColor 55%, transparent 55%); background-size: 12px 1.5px; background-repeat: repeat-x; height: 1.5px; }
+  .stitch-v { background-image: linear-gradient(180deg, currentColor 55%, transparent 55%); background-size: 1.5px 12px; background-repeat: repeat-y; width: 1.5px; }
+  /* fine linen weave on ivory */
+  .linen { background-image:
+      repeating-linear-gradient(0deg, rgba(23,20,18,.018) 0 1px, transparent 1px 3px),
+      repeating-linear-gradient(90deg, rgba(23,20,18,.018) 0 1px, transparent 1px 3px); }
+  .velvet { background-color: #3E0C17; background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.06), transparent 55%), radial-gradient(ellipse at 80% 90%, rgba(0,0,0,.35), transparent 60%); }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
